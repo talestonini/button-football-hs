@@ -61,6 +61,8 @@ executable button-football-hs
     -- .hs or .lhs file containing the Main module.
     main-is:          Main.hs
 
+    ghc-options:      -threaded
+
     -- Modules included in this executable, other than Main.
     -- other-modules:
 
@@ -69,6 +71,9 @@ executable button-football-hs
 
     -- Other library packages from which modules are imported.
     build-depends:    base ^>=4.20.2.0
+                    , wai
+                    , warp
+                    , http-types
 
     -- Directories containing source files.
     hs-source-dirs:   app
