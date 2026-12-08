@@ -7,12 +7,23 @@ import Network.Wai.Handler.Warp (run)
 
 
 app :: Application
-app _ respond = do
-  putStrLn "I've done some IO here"
-  respond $ responseLBS
-    status200
-    [("Content-Type","test/plain")]
-    "Hello, Web!"
+app request respond = respond $ case rawPathInfo request of
+  "/hello" -> hello
+  _        -> notFound
+  
+
+hello :: Response
+hello = responseLBS
+  status200
+  [("Content-Type","test/plain")]
+  "Hello, Web!"
+
+
+notFound :: Response
+notFound = responseLBS
+  status404
+  [("Content-Type","text/plain")]
+  "404 - Not Found"
 
 
 main :: IO ()
