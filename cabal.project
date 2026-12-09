@@ -1,5 +1,9 @@
 packages: .
           ./scotty-*
+          -- failing to load HLS with this
+          -- ./text-*
+          -- failing to compile with this
+          -- ./time-*
           ./wai-*
 
 documentation: True

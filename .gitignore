@@ -1,4 +1,6 @@
 dist-newstyle/
 
 scotty-*/
+text-*/
+time-*/
 wai-*/

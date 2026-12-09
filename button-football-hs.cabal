@@ -73,6 +73,8 @@ executable button-football-hs
     build-depends:    base ^>=4.20.2.0
                     , http-types
                     , scotty
+                    , text
+                    , time
                     , wai-extra
 
     -- Directories containing source files.
