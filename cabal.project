@@ -1,0 +1,8 @@
+packages: .
+          ./wai-*
+
+documentation: True
+haddock-internal: True
+
+package *
+  ghc-options: -haddock
