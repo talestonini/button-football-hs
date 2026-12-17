@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE RecordWildCards #-}
 module Main (main) where
 
 import Data.Aeson
@@ -12,9 +13,9 @@ data TeamType = TeamType {code :: String, description :: String} deriving Show
 
 
 instance ToJSON TeamType where
-  toJSON tt = object [
-    "code"        .= code tt,
-    "description" .= description tt ]
+  toJSON TeamType{..} = object [
+    "code"        .= code,
+    "description" .= description ]
 
 
 main :: IO ()
