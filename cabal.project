@@ -1,4 +1,5 @@
 packages: .
+          -- ./aeson-*
           ./scotty-*
           -- failing to load HLS with this
           -- ./text-*
