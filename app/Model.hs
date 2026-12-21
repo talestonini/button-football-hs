@@ -1,4 +1,5 @@
 {-# LANGUAGE DeriveGeneric, DeriveAnyClass #-}
+
 module Model
 ( Code
 , TeamType(..)

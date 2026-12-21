@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
+
 module Main (main) where
 
+import Config
 import qualified Data.Text.Lazy as TL
 import Data.Time.Clock
 import Network.HTTP.Types (status200)
@@ -9,8 +11,8 @@ import Service
 import Web.Scotty
 
 
-main :: IO ()
-main = scotty 3000 $ do
+server :: Ctx ()
+server env = scotty 3000 $ do
   -- Add any WAI middleware, they are run top-down:
   middleware logStdoutDev
 
@@ -36,5 +38,9 @@ main = scotty 3000 $ do
 
   get "/teamTypes" $ do
     code <- queryParamMaybe "code"
-    tts  <- liftIO (teamTypes code)
+    tts  <- liftIO (teamTypes code env)
     json tts
+
+
+main :: IO ()
+main = server createEnv
