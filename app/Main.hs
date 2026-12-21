@@ -1,29 +1,21 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RecordWildCards #-}
 module Main (main) where
 
-import Data.Aeson
 import qualified Data.Text.Lazy as TL
 import Data.Time.Clock
-import Web.Scotty
+import Network.HTTP.Types (status200)
 import Network.Wai.Middleware.RequestLogger
-
-
-data TeamType = TeamType {code :: String, description :: String} deriving Show
-
-
-instance ToJSON TeamType where
-  toJSON TeamType{..} = object [
-    "code"        .= code,
-    "description" .= description ]
+import Service
+import Web.Scotty
 
 
 main :: IO ()
 main = scotty 3000 $ do
-  -- Add any WAI middleware, they are run top-down.
+  -- add any WAI middleware, they are run top-down
   middleware logStdoutDev
 
-  get "/" $ text "foobar"
+  get "/health" $
+    status status200
 
   get "/time" $ do
     -- run an IO action using liftIO
@@ -43,6 +35,5 @@ main = scotty 3000 $ do
   --    is the exact problem modern effect systems solve for you later.
 
   get "/teamTypes" $ do
-    let club     = TeamType { code = "c", description = "Clube" }
-    let national = TeamType { code = "s", description = "Seleção" }
-    json [club, national]
+    code <- queryParamMaybe "code"
+    json (teamTypes code)
