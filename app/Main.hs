@@ -11,17 +11,17 @@ import Web.Scotty
 
 main :: IO ()
 main = scotty 3000 $ do
-  -- add any WAI middleware, they are run top-down
+  -- Add any WAI middleware, they are run top-down:
   middleware logStdoutDev
 
   get "/health" $
     status status200
 
   get "/time" $ do
-    -- run an IO action using liftIO
+    -- Run an IO action using liftIO:
     now <- liftIO (getCurrentTime)
     liftIO $ putStrLn ("Handled request at: " ++ show now)
-    -- return the result using an ActionM helper
+    -- Return the result using an ActionM helper:
     text (TL.pack (show now))
 
   -- TODO: Recommended Progression
@@ -36,4 +36,5 @@ main = scotty 3000 $ do
 
   get "/teamTypes" $ do
     code <- queryParamMaybe "code"
-    json (teamTypes code)
+    tts  <- liftIO (teamTypes code)
+    json tts

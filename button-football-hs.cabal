@@ -71,10 +71,11 @@ executable button-football-hs
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
-    build-depends:    base ^>=4.20.2.0
+    build-depends:    base ^>=4.20.2.0 && < 5
                     , aeson <2.3.0.0
                     , http-types
                     , scotty
+                    , sqlite-simple
                     , text
                     , time
                     , wai-extra
