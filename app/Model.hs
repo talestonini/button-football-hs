@@ -1,6 +1,7 @@
 {-# LANGUAGE DeriveGeneric, DeriveAnyClass #-}
 module Model
-( TeamType(..)
+( Code
+, TeamType(..)
 ) where
 
 import Data.Aeson
@@ -9,16 +10,12 @@ import Database.SQLite.Simple
 import GHC.Generics
 
 
+type Id   = Int64
+type Code = String
+
+
 data TeamType = TeamType {
-  id          :: Int64,
-  code        :: String,
+  id          :: Id,
+  code        :: Code,
   description :: String }
-  deriving (Generic, ToJSON, FromJSON)
-
-
-instance FromRow TeamType where
-  fromRow = TeamType <$> field <*> field <*> field
-
-
-instance ToRow TeamType where
-  toRow (TeamType a1 a2 a3) = toRow (a1, a2, a3)
+  deriving (Generic, FromJSON, ToJSON, FromRow, ToRow)

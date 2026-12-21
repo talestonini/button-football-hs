@@ -7,12 +7,9 @@ import Database.SQLite.Simple
 import Model
 
 
-type Code = String
-
-
 allTeamTypes :: IO [TeamType]
 allTeamTypes = withConnection "sqlite/buttonfootball.sqlite" $ \conn -> do
-  tts <- query_ conn "SELECT id, code, description FROM TEAM_TYPE" :: IO [TeamType]
+  tts <- query_ conn "SELECT id, code, description FROM team_type" :: IO [TeamType]
   return tts 
 
 
