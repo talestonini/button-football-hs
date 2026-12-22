@@ -48,6 +48,6 @@ instance MonadIO MyIO where
   liftIO io = MyIO $ \_ -> io
 
 
--- 6. The "implicit getter": retrieved the hidden env at any depth in the call stack:
+-- 6. The "implicit getter": retrieves the hidden env at any depth in the call stack:
 getEnv :: MyIO Env
 getEnv = MyIO $ \env -> pure env
