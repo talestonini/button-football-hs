@@ -11,8 +11,10 @@ import Service
 import Web.Scotty
 
 
-server :: Ctx ()
-server env = scotty 3000 $ do
+main :: IO ()
+main = scotty 3000 $ do
+  let env = Env "sqlite/buttonfootball.sqlite"
+
   -- Add any WAI middleware, they are run top-down:
   middleware logStdoutDev
 
@@ -38,9 +40,5 @@ server env = scotty 3000 $ do
 
   get "/teamTypes" $ do
     code <- queryParamMaybe "code"
-    tts  <- liftIO (teamTypes code env)
+    tts  <- liftIO $ myIOf (teamTypes code) env
     json tts
-
-
-main :: IO ()
-main = server createEnv

@@ -9,17 +9,20 @@ import Database.SQLite.Simple
 import Model
 
 
-allTeamTypes :: Ctx [TeamType]
-allTeamTypes env = withConnection (sqliteFile env) $ \conn -> do
-  tts <- query_ conn "SELECT id, code, description FROM team_type" :: IO [TeamType]
-  return tts 
+allTeamTypes :: MyIO [TeamType]
+allTeamTypes = do
+  env <- getEnv
+  liftIO $ do
+    withConnection (sqliteFile env) $ \conn -> do
+      tts <- query_ conn "SELECT id, code, description FROM team_type"
+      return tts
 
 
-teamTypes :: Maybe Code -> Ctx [TeamType]
-teamTypes Nothing env = allTeamTypes env
+teamTypes :: Maybe Code -> MyIO [TeamType]
+teamTypes Nothing = allTeamTypes
 -- Evolution of code readability:
--- teamTypes (Just c) env = pure (filter (\tt -> code tt == c)) <*> allTeamTypes env
--- teamTypes (Just c) env = (filter (\tt -> code tt == c)) <$> allTeamTypes env
-teamTypes (Just c) env = do
-  tts <- allTeamTypes env
+-- teamTypes (Just c) = pure (filter (\tt -> code tt == c)) <*> allTeamTypes
+-- teamTypes (Just c) = (filter (\tt -> code tt == c)) <$> allTeamTypes
+teamTypes (Just c) = do
+  tts <- allTeamTypes
   return $ filter (\tt -> code tt == c) tts
