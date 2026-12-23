@@ -15,7 +15,7 @@ spec = do
       tts <- myIOf (teamTypes Nothing) env
       length tts `shouldBe` 2
 
-    it "can get Team Types by code" $ do
+    it "can get a Team Type by code" $ do
       tts <- myIOf (teamTypes $ Just "c") env
       case tts of
         []       -> expectationFailure "empty response from service"
