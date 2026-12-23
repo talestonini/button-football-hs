@@ -52,37 +52,84 @@ extra-doc-files:    CHANGELOG.md
 -- extra-source-files:
 
 common warnings
-    ghc-options: -Wall
+    ghc-options:
+        -Wall
+
+library
+    exposed-modules:
+        Config
+        Model
+        Service
+    
+    hs-source-dirs:
+        src
+
+    build-depends:
+        base >= 4.14 && < 5
+      , aeson <2.3.0.0
+      , sqlite-simple
+    
+    default-language:
+        Haskell2010
 
 executable button-football-hs
     -- Import common warning flags.
-    import:           warnings
+    import:
+        warnings
 
     -- .hs or .lhs file containing the Main module.
-    main-is:          Main.hs
+    main-is:
+        Main.hs
 
-    ghc-options:      -threaded
+    ghc-options:
+        -threaded
 
     -- Modules included in this executable, other than Main.
-    other-modules:    Config
-                    , Model
-                    , Service
+    -- other-modules:
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
-    build-depends:    base ^>=4.20.2.0 && < 5
-                    , aeson <2.3.0.0
-                    , http-types
-                    , scotty
-                    , sqlite-simple
-                    , text
-                    , time
-                    , wai-extra
+    build-depends:
+        base >= 4.14 && < 5
+      , aeson <2.3.0.0
+      , button-football-hs
+      , http-types
+      , scotty
+      , sqlite-simple
+      , text
+      , time
+      , wai-extra
 
     -- Directories containing source files.
-    hs-source-dirs:   app
+    hs-source-dirs:
+        app
 
     -- Base language which the package is written in.
-    default-language: Haskell2010
+    default-language:
+        Haskell2010
+
+test-suite button-football-hs-test
+    type:
+        exitcode-stdio-1.0
+
+    hs-source-dirs:
+        test
+
+    main-is:
+        Spec.hs
+
+    other-modules:
+        ServiceSpec
+
+    build-depends:
+        base >= 4.14 && < 5
+      , button-football-hs
+      , hspec
+
+    build-tool-depends:
+        hspec-discover:hspec-discover
+
+    default-language:
+        Haskell2010

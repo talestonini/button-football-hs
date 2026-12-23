@@ -20,9 +20,13 @@ You should now be able to hover over external code and find the link to the corr
 
 ## Utils
 
-1) Sometimes you need `--lib` to install dependencies:
+- Sometimes you need `--lib` to install dependencies:
 
     cabal install wai warp --lib
 
-2) Navigation on the documentation window that comes up on code-hovering: I configured `Ctrl g + Ctrl h` to focus on the
+- Navigation on the documentation window that comes up on code-hovering: I configured `Ctrl g + Ctrl h` to focus on the
 hovering window.  In VSCode shortcuts, search for "show or focus hover".
+
+- Install `hspec-discover` globally:
+
+    cabal install hspec-discover --overwrite-policy=always

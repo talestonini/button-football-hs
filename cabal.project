@@ -1,14 +1,20 @@
 packages: .
-          -- ./aeson-*
-          ./scotty-*
-          -- failing to load HLS with this
-          -- ./text-*
-          -- failing to compile with this
-          -- ./time-*
-          ./wai-*
+    -- ./aeson-*
+    ./scotty-*
+    -- failing to load HLS with this
+    -- ./text-*
+    -- failing to compile with this
+    -- ./time-*
+    ./wai-*
 
-documentation: True
-haddock-internal: True
+documentation:
+    True
+
+haddock-internal:
+    True
 
 package *
-  ghc-options: -haddock
+    ghc-options: -haddock
+
+tests:
+    True

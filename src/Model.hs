@@ -1,7 +1,8 @@
 {-# LANGUAGE DeriveGeneric, DeriveAnyClass #-}
 
 module Model
-( Code
+( Id
+, Code
 , TeamType(..)
 ) where
 
@@ -19,4 +20,4 @@ data TeamType = TeamType {
   id          :: Id,
   code        :: Code,
   description :: String }
-  deriving (Generic, FromJSON, ToJSON, FromRow, ToRow)
+  deriving (Eq, Show, Generic, FromJSON, ToJSON, FromRow, ToRow)
